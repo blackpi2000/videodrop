@@ -1,6 +1,3 @@
-# Shows a "Sponsor" button on the repository. Uncomment ONE OR MORE lines once the account exists.
-# github: blackpi2000
-# ko_fi: your-ko-fi-name
-# liberapay: your-liberapay-name
-# buy_me_a_coffee: your-name
-# custom: ["https://your-donation-link"]
+github: blackpi2000
+
+custom: ["https://tronscan.org/#/address/TWRU7PWEamv4ysdHKZYW4QySwJrqUifq2j", "https://etherscan.io/address/0xb0b83ee6e0db825d57a4b8f9c808ede3f6f103c6"]
