@@ -4,7 +4,7 @@ Thank you for helping! Bug reports, translations, documentation and code are all
 
 ## Before you start
 
-- Search the [issues](https://github.com/TON-NOM-GITHUB/videodrop/issues) first.
+- Search the [issues](https://github.com/blackpi2000/videodrop/issues) first.
 - For a big change, open an issue to discuss it before writing code.
 - Everyone must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 - **Do not ask for, or post, help to download content you have no right to download, and do
@@ -14,7 +14,7 @@ Thank you for helping! Bug reports, translations, documentation and code are all
 ## Setting up
 
 ```bash
-git clone https://github.com/TON-NOM-GITHUB/videodrop.git
+git clone https://github.com/blackpi2000/videodrop.git
 cd videodrop
 npm install
 npm run icons
@@ -48,6 +48,6 @@ System requirements for building are in the [README](README.md#building-from-sou
 
 ## License of contributions
 
-VideoDrop is dual-licensed under `MIT OR Apache-2.0`. By submitting a contribution you agree
-that it is licensed under both licenses, without additional terms or conditions
-(this is the same wording as Apache-2.0 section 5).
+VideoDrop is licensed under the Apache License 2.0. By submitting a contribution you agree
+that it is licensed under the same license, without additional terms or conditions
+(Apache-2.0, section 5).

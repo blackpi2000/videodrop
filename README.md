@@ -8,16 +8,16 @@ A light desktop downloader for Windows, macOS and Linux, built on
 [yt-dlp](https://github.com/yt-dlp/yt-dlp), [FFmpeg](https://ffmpeg.org/) and
 [Deno](https://deno.com/).
 
-[![CI](https://github.com/TON-NOM-GITHUB/videodrop/actions/workflows/ci.yml/badge.svg)](https://github.com/TON-NOM-GITHUB/videodrop/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/TON-NOM-GITHUB/videodrop?include_prereleases)](https://github.com/TON-NOM-GITHUB/videodrop/releases)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE.md)
+[![CI](https://github.com/blackpi2000/videodrop/actions/workflows/ci.yml/badge.svg)](https://github.com/blackpi2000/videodrop/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/blackpi2000/videodrop?include_prereleases)](https://github.com/blackpi2000/videodrop/releases)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)
 
 </div>
 
 > **Early version (0.1.0).** VideoDrop is young: it has not yet been tested on every system
 > and every site. Expect rough edges and please
-> [open an issue](https://github.com/TON-NOM-GITHUB/videodrop/issues/new/choose)
+> [open an issue](https://github.com/blackpi2000/videodrop/issues/new/choose)
 > when you meet one.
 
 ## Contents
@@ -53,7 +53,7 @@ A light desktop downloader for Windows, macOS and Linux, built on
 ## Installation
 
 Download the file for your system from the
-[**Releases** page](https://github.com/TON-NOM-GITHUB/videodrop/releases/latest).
+[**Releases** page](https://github.com/blackpi2000/videodrop/releases/latest).
 
 | System | File | Notes |
 |---|---|---|
@@ -202,7 +202,7 @@ sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
 ### Run in development
 
 ```bash
-git clone https://github.com/TON-NOM-GITHUB/videodrop.git
+git clone https://github.com/blackpi2000/videodrop.git
 cd videodrop
 npm install
 npm run icons      # makes the icons from app-icon.png
@@ -323,8 +323,6 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
 - Subtitles: no download of subtitles alone (without the video); embedding has not been tested
   with every site.
 - A few rare engine messages are not translated and appear in English.
-- The application identifier is `videodrop.blackpi.be`; it also names the data folders.
-- The project has no automated tests yet.
 
 ## Legal notice
 
@@ -335,7 +333,7 @@ downloading, and some countries restrict copying even for private use. You alone
 for what you download.
 
 VideoDrop does not host, provide or index any content and does not remove protections (DRM).
-The software is provided "as is", without warranty (see [LICENSE.md](LICENSE.md)).
+The software is provided "as is", without warranty (see [LICENSE](LICENSE)).
 
 VideoDrop drives third-party programs that have their own licenses; the Windows installer
 redistributes yt-dlp, whose executables are under GPLv3+. See
@@ -349,6 +347,6 @@ and the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-Dual-licensed under your choice of the [MIT license](LICENSE-MIT) or the
-[Apache License 2.0](LICENSE-APACHE) — see [LICENSE.md](LICENSE.md). Unless you say otherwise,
-any contribution you submit is licensed the same way, with no extra terms.
+Licensed under the [Apache License, Version 2.0](LICENSE). Copyright 2026 blackpi2000 — see
+[NOTICE](NOTICE). Unless you say otherwise, any contribution you submit is licensed the same way,
+with no extra terms.

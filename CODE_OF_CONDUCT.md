@@ -26,7 +26,7 @@ nationality, appearance, religion, or sexual identity and orientation.
 Maintainers may edit, hide or remove comments, issues and contributions that do not follow this
 Code of Conduct, and may temporarily or permanently ban a person for behavior they judge
 inappropriate. To report a problem, use a private
-[security advisory](https://github.com/TON-NOM-GITHUB/videodrop/security/advisories/new)
+[security advisory](https://github.com/blackpi2000/videodrop/security/advisories/new)
 or contact the maintainer through their GitHub profile.
 
 ## Attribution

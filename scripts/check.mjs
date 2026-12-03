@@ -72,7 +72,7 @@ for (const m of read("src/index.html").matchAll(/<script src="([^"]+)"/g)) {
 
 // 6. Files a public project needs
 for (const file of [
-  "LICENSE.md", "LICENSE-MIT", "LICENSE-APACHE", "licenses/GPL-3.0.txt",
+  "LICENSE", "NOTICE", "licenses/GPL-3.0.txt",
   "THIRD_PARTY_NOTICES.md", "README.md", "CHANGELOG.md", "SECURITY.md",
   "CONTRIBUTING.md", ".gitignore", "app-icon.png",
 ]) {

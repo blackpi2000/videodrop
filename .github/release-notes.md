@@ -1,7 +1,7 @@
 ## VideoDrop
 
 Download the file that matches your system, then see the
-[installation notes](https://github.com/TON-NOM-GITHUB/videodrop#installation).
+[installation notes](https://github.com/blackpi2000/videodrop#installation).
 
 | System | File |
 |---|---|

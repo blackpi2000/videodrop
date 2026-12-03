@@ -19,7 +19,7 @@ First public release.
 - Light and dark themes following the system; 10 interface languages.
 - Installers: Windows x64 (NSIS), Windows ARM64 (NSIS, experimental), macOS universal (dmg),
   Linux x64 and ARM64 (deb, rpm, AppImage), built by GitHub Actions.
-- Dual license MIT OR Apache-2.0, third-party notices, security policy and contribution guide.
+- Apache-2.0 license, third-party notices, security policy and contribution guide.
 
 ### Changed
 - Every log line and error message produced by the engine is in English; the interface keeps
@@ -35,4 +35,4 @@ First public release.
 ### Note on version numbers
 Versions 0.1 to 0.8.x were private development builds. The public history restarts at 0.1.0.
 
-[0.1.0]: https://github.com/TON-NOM-GITHUB/videodrop/releases/tag/v0.1.0
+[0.1.0]: https://github.com/blackpi2000/videodrop/releases/tag/v0.1.0

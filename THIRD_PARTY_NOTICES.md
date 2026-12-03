@@ -1,6 +1,6 @@
 # Third-party notices
 
-VideoDrop's own code is licensed under `MIT OR Apache-2.0` (see [LICENSE.md](LICENSE.md)).
+VideoDrop's own code is licensed under the Apache License 2.0 (see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
 This file lists the other software VideoDrop uses, how it uses it, and under which license.
 It is not legal advice; check the license of each component before redistributing.
 

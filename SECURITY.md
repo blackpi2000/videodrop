@@ -9,7 +9,7 @@ Only the latest release receives security fixes.
 **Please do not open a public issue for a security problem.**
 
 Use GitHub's private reporting: go to the **Security** tab of the repository and choose
-**Report a vulnerability** (https://github.com/TON-NOM-GITHUB/videodrop/security/advisories/new).
+**Report a vulnerability** (https://github.com/blackpi2000/videodrop/security/advisories/new).
 
 Please include the version, your system, the steps to reproduce, and what you think the impact is.
 You can expect an answer within about 7 days. This is a volunteer project: fixes are made on a

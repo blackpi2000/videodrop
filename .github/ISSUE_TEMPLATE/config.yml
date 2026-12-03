@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/TON-NOM-GITHUB/videodrop/security/advisories/new
+    url: https://github.com/blackpi2000/videodrop/security/advisories/new
     about: Please report security problems privately, not as a public issue.
   - name: A site does not work
     url: https://github.com/yt-dlp/yt-dlp/issues

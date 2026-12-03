@@ -14,9 +14,9 @@
   "bundle": {
     "active": true,
     "targets": ["deb", "rpm", "appimage", "nsis", "app", "dmg"],
-    "copyright": "Copyright (c) 2026 VideoDrop contributors",
-    "license": "MIT OR Apache-2.0",
-    "licenseFile": "../LICENSE.md",
+    "copyright": "Copyright 2026 blackpi2000",
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
     "category": "Video",
     "shortDescription": "Downloads videos from a link",
     "longDescription": "Downloads a video, a playlist or their audio from a link, using yt-dlp and FFmpeg.",
