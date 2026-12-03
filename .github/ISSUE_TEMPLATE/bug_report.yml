@@ -1,0 +1,64 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please search existing issues first.
+        **Do not ask for help downloading content you have no right to download.**
+  - type: input
+    id: version
+    attributes:
+      label: VideoDrop version
+      description: Shown in the installer file name, e.g. 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11 (x64)
+        - Windows 10 (x64)
+        - Windows on ARM
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Linux (x86-64)
+        - Linux (ARM64)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: System version and distribution
+      placeholder: "Debian 13, Windows 11 23H2, macOS 14.5…"
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options: [".exe installer", ".dmg", ".deb", ".rpm", ".AppImage", "Built from source"]
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: site
+    attributes:
+      label: Site (not the full link)
+      description: For a download problem, the website name is enough, for example "example.com".
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tool versions
+      description: From the **Tools** window (yt-dlp, FFmpeg, Deno).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Messages or logs
+      description: Copy the error message. Remove any private information first.
+      render: text

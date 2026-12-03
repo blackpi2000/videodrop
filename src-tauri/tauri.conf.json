@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VideoDrop",
+  "version": "0.1.0",
+  "identifier": "videodrop.blackpi.be",
+  "build": { "frontendDist": "../src" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "VideoDrop", "width": 860, "height": 760, "minWidth": 560, "minHeight": 520 }],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm", "appimage", "nsis", "app", "dmg"],
+    "copyright": "Copyright (c) 2026 VideoDrop contributors",
+    "license": "MIT OR Apache-2.0",
+    "licenseFile": "../LICENSE.md",
+    "category": "Video",
+    "shortDescription": "Downloads videos from a link",
+    "longDescription": "Downloads a video, a playlist or their audio from a link, using yt-dlp and FFmpeg.",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "linux": {
+      "deb": { "depends": ["curl", "unzip", "xz-utils"] }
+    },
+    "macOS": { "signingIdentity": "-", "minimumSystemVersion": "10.15" }
+  }
+}

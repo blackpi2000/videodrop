@@ -1,0 +1,140 @@
+name: Release
+
+# Builds the installers for every supported system.
+#  - Push a tag such as v0.1.0  -> builds everything and fills a DRAFT GitHub Release
+#                                  (publish it by hand once you have tested the files).
+#  - "Run workflow" (manual)    -> builds everything and keeps the files as workflow
+#                                  artifacts only (no release).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create the draft release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --draft \
+              --title "VideoDrop ${GITHUB_REF_NAME#v}" \
+              --notes-file .github/release-notes.md
+          fi
+
+  build:
+    needs: prepare
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux: built on Ubuntu 22.04 so that the packages also run on older systems
+          # (glibc 2.35: Ubuntu 22.04+, Debian 12+, Fedora 36+).
+          - name: linux-x64
+            os: ubuntu-22.04
+            bundles: "deb appimage rpm"
+          - name: linux-arm64
+            os: ubuntu-22.04-arm        # free for public repositories
+            bundles: "deb appimage rpm"
+          - name: windows-x64
+            os: windows-latest
+            bundles: "nsis"
+          - name: windows-arm64         # cross-compiled on an x64 machine; experimental
+            os: windows-latest
+            bundles: "nsis"
+            target: aarch64-pc-windows-msvc
+            arch: arm64
+          - name: macos-universal       # Intel + Apple Silicon in one file
+            os: macos-latest
+            bundles: "dmg"
+            target: universal-apple-darwin
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+    name: build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install Rust
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          if [ -n "${{ matrix.rust_targets }}" ]; then
+            for t in $(echo "${{ matrix.rust_targets }}" | tr ',' ' '); do rustup target add "$t"; done
+          fi
+          if [ -n "${{ matrix.target }}" ] && [ -z "${{ matrix.rust_targets }}" ]; then
+            rustup target add "${{ matrix.target }}"
+          fi
+
+      - name: Install system libraries (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
+            libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf \
+            xdg-utils libfuse2
+
+      - name: Install npm packages
+        run: npm install
+
+      - name: Build the installers
+        shell: bash
+        env:
+          VD_TARGET_ARCH: ${{ matrix.arch }}
+        run: |
+          target_args=""
+          if [ -n "${{ matrix.target }}" ]; then target_args="--target ${{ matrix.target }}"; fi
+          # "npm run package" builds each format on its own and copies the files to installers/
+          for bundle in ${{ matrix.bundles }}; do
+            npm run package -- $bundle $target_args || echo "::warning::format $bundle failed on ${{ matrix.name }}"
+          done
+          ls -la installers
+          test -n "$(ls -A installers)"
+
+      - name: Keep the files as workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: VideoDrop-${{ matrix.name }}
+          path: installers/*
+          if-no-files-found: error
+
+      - name: Add the files to the draft release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" installers/* --clobber
+
+  checksums:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Add SHA256SUMS.txt to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir files && cd files
+          gh release download "$GITHUB_REF_NAME" --pattern '*' --clobber
+          rm -f SHA256SUMS.txt
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$GITHUB_REF_NAME" SHA256SUMS.txt --clobber

@@ -1,0 +1,6 @@
+# Normalise line endings in the repository; keep Windows scripts CRLF-safe.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.icns binary
+*.zip binary

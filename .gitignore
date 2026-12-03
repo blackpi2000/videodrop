@@ -1,0 +1,77 @@
+# ─── Private files: never publish ───────────────────────────────────────────
+# Owner's private guide (kept on your computer only)
+master.md
+# Secrets, keys and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.cer
+*.crt
+*.keystore
+*.jks
+*.mobileprovision
+*.provisionprofile
+id_rsa*
+id_ed25519*
+secrets.*
+credentials*.json
+service-account*.json
+*.gpg
+.npmrc
+.netrc
+# Tauri updater signing keys
+*.key.pub.private
+tauri.key
+# Local notes and personal files
+*.local
+*.private.*
+notes/
+TODO.local.md
+private/
+
+# ─── Build output and downloaded tools ──────────────────────────────────────
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/icons/
+src-tauri/bundled/
+src-tauri/yt-dlp-asset.txt
+installers/
+dist/
+build/
+*.exe
+*.msi
+*.dmg
+*.deb
+*.rpm
+*.AppImage
+*.pkg
+*.zip
+*.tar.gz
+*.tar.xz
+!/licenses/**
+
+# ─── Editors, systems and logs ──────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+npm-debug.log*
+.claude/
+.cache/
+coverage/
+tmp/
+temp/
+
+# NOT ignored on purpose (commit them): package-lock.json and src-tauri/Cargo.lock
+# give everyone the same dependency versions.

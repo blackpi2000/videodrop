@@ -1,0 +1,20 @@
+{
+  "name": "videodrop",
+  "private": true,
+  "description": "Desktop video and audio downloader built on yt-dlp, FFmpeg and Deno",
+  "license": "MIT OR Apache-2.0",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "icons": "tauri icon app-icon.png",
+    "dev": "node scripts/fetch-ytdlp.mjs && tauri dev",
+    "build": "node scripts/fetch-ytdlp.mjs && tauri build",
+    "package": "node scripts/package.mjs",
+    "check": "node scripts/check.mjs",
+    "set-owner": "node scripts/set-owner.mjs",
+    "clean": "cargo clean --manifest-path src-tauri/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

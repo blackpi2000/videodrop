@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>VideoDrop</title>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <h1>VideoDrop</h1>
+      <nav class="row">
+        <button type="button" class="secondary" id="open-history"><span data-i18n="nav.downloads"></span> <span class="badge" id="history-badge" hidden></span></button>
+        <button type="button" class="secondary" id="open-tools"><span data-i18n="nav.tools"></span> <span class="badge" id="tools-badge" hidden>!</span></button>
+      </nav>
+    </header>
+    <p class="muted" data-i18n="app.intro"></p>
+
+    <form id="form" class="row">
+      <input id="url" type="text" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" spellcheck="false" autofocus>
+      <button type="submit" id="analyze" data-i18n="btn.analyze" disabled></button>
+      <button type="button" class="secondary" id="cancel-analysis" data-i18n="btn.cancel" hidden></button>
+    </form>
+    <p id="message" role="status"></p>
+
+    <section id="preview" class="card" hidden>
+      <div id="video-thumb"></div>
+      <div class="grow">
+        <h2 id="title" class="clamp"></h2>
+        <p id="meta" class="muted"></p>
+        <button type="button" id="download-video" data-i18n="btn.download"></button>
+      </div>
+    </section>
+
+    <section id="playlist" class="card" hidden>
+      <h2 id="playlist-title" class="clamp"></h2>
+      <p id="playlist-meta" class="muted"></p>
+      <div class="line">
+        <label class="grow"><input type="checkbox" id="select-all"> <span data-i18n="playlist.selectAll"></span> · <span id="selection"></span></label>
+        <button type="button" id="download-playlist" data-i18n="btn.download"></button>
+      </div>
+      <ul id="entries"></ul>
+    </section>
+
+    <section class="line folder">
+      <span class="grow"><span data-i18n="folder.label"></span> <strong id="folder">…</strong></span>
+      <button type="button" class="secondary" id="choose" data-i18n="btn.change"></button>
+      <button type="button" class="secondary" id="open" data-i18n="btn.open"></button>
+    </section>
+
+    <section id="queue" hidden>
+      <div class="line">
+        <strong class="grow" id="queue-count"></strong>
+        <button type="button" class="secondary" id="pause-all" data-i18n="queue.pauseAll"></button>
+        <button type="button" class="secondary" id="resume-all" data-i18n="queue.resumeAll"></button>
+        <button type="button" class="secondary" id="cancel-all" data-i18n="queue.cancelAll"></button>
+      </div>
+      <ul id="downloads"></ul>
+    </section>
+    <footer data-i18n="footer.rights"></footer>
+  </main>
+
+  <div id="lang" class="lang">
+    <ul id="lang-menu" role="menu" hidden></ul>
+    <button type="button" id="lang-button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu"></button>
+  </div>
+
+  <dialog id="quality" aria-labelledby="quality-heading">
+    <header class="line">
+      <div class="grow"><h2 id="quality-heading" data-i18n="quality.title"></h2><small id="quality-title" class="clamp"></small></div>
+      <button type="button" class="secondary" data-close data-i18n="btn.close"></button>
+    </header>
+    <div class="body" id="quality-options"></div>
+    <footer><button type="button" id="quality-confirm" data-i18n="btn.download" disabled></button></footer>
+  </dialog>
+
+  <dialog id="tools-dialog" aria-labelledby="tools-heading">
+    <header class="line">
+      <h2 id="tools-heading" class="grow" data-i18n="tools.title"></h2>
+      <button type="button" class="secondary" data-close data-i18n="btn.close"></button>
+    </header>
+    <div class="body" aria-live="polite">
+      <strong id="setup-title"></strong>
+      <ul id="tools"></ul>
+    </div>
+    <footer><button type="button" class="secondary" id="recheck" data-i18n="tools.recheck" disabled></button></footer>
+  </dialog>
+
+  <dialog id="history" aria-labelledby="history-heading">
+    <header class="line">
+      <h2 id="history-heading" class="grow" data-i18n="history.title"></h2>
+      <button type="button" class="secondary" data-close data-i18n="btn.close"></button>
+    </header>
+    <div class="body">
+      <p id="history-empty" class="muted" data-i18n="history.empty"></p>
+      <p id="history-message" role="status"></p>
+      <ul id="history-list"></ul>
+    </div>
+    <footer>
+      <small class="grow" data-i18n="history.note"></small>
+      <button type="button" class="secondary" id="history-clear" data-i18n="history.clear"></button>
+    </footer>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="lang/zh.js"></script>
+  <script src="lang/hi.js"></script>
+  <script src="lang/es.js"></script>
+  <script src="lang/fr.js"></script>
+  <script src="lang/ar.js"></script>
+  <script src="lang/pt.js"></script>
+  <script src="lang/ru.js"></script>
+  <script src="lang/ja.js"></script>
+  <script src="lang/de.js"></script>
+  <script src="engine.js"></script>
+  <script src="formats.js"></script>
+  <script src="setup.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
